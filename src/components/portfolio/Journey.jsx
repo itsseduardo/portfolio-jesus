@@ -13,7 +13,7 @@ export default function Journey({ t }) {
             ServiHaus München · {t('Remoto, Alemania', 'Remote, Germany')}
           </summary>
           <p>{t('Lidero el desarrollo y despliegue de una plataforma que reúne clientes, empleados, servicios, contratos y materiales. Diseño los flujos de trabajo y los permisos de administradores, empleados y clientes, desde la interfaz hasta la base de datos.', 'I lead development and deployment of a platform for clients, employees, services, contracts and materials. I design workflows and permissions for administrators, employees and clients, from the interface to the database.')}</p>
-          <a href="https://www.servihausmunchen.de/" target="_blank" rel="noreferrer">ServiHaus München ↗</a>
+          <a href="https://www.servihausmunchen.de/" target="_blank" rel="noreferrer">ServiHaus München</a>
         </details>
         {experience.map((job, index) => (
           <details key={job.company}>

@@ -15,15 +15,6 @@ export const english = {
     result: 'I brought services, assignments and contracts into one system. The team can see who is handling each job and when.',
     modules: ['Clients', 'Employees', 'Calendar', 'Assignments', 'Contracts', 'Materials', 'Role-based access']
   },
-  'koki-zeit': {
-    category: 'Platform · Games',
-    headline: 'A multilingual board game library.',
-    description: 'A web application for managing board game collections in multiple languages.',
-    challenge: 'Organize the collection and make it accessible in different languages.',
-    contribution: 'I built the interface, managed the data and integrated internationalization.',
-    result: 'Families can find games, reserve them and read tutorials in Spanish, English or German from one catalogue.',
-    modules: ['Catalogue', 'Reservations', 'Events', 'Tutorials', 'ES / EN / DE']
-  },
   'rica-fruta-v2': {
     category: 'B2B · Billing',
     headline: 'Commercial documents for Germany and Austria.',

@@ -23,8 +23,8 @@ export default function ProjectExplorer({ t, projects }) {
               <small>{project.category}</small>
               <strong>{project.title}</strong>
               <span>{project.result}</span>
-              <span className="card-tools">{project.stack.slice(0, 4).join(' · ')}</span>
-              <b>{t('Ver proyecto', 'View project')} ↗</b>
+              {project.stack.length > 0 && <span className="card-tools">{project.stack.slice(0, 4).join(' · ')}</span>}
+              <b>{t('Ver proyecto', 'View project')}</b>
             </span>
           </button>
         ))}

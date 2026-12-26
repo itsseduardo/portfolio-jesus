@@ -37,4 +37,4 @@ npm run dev
 
 El contrato TypeScript está en `src/types/portfolio.d.ts`; el archivo de datos usa ese tipo mediante JSDoc sin obligar a migrar la app JavaScript existente.
 
-Las vistas previas se guardan en `public/projects/`. Koki Zeit usa su logotipo. Los paneles de Saldo y Rica Fruta V2 muestran datos de demostración.
+Las vistas previas se guardan en `public/projects/`. Saldo muestra su portada pública y Rica Fruta V2 usa una captura con datos de demostración.

@@ -31,13 +31,13 @@ export default function Conversation({ t }) {
           {messages.map((message, index) => (
             <li key={message}>
               <button aria-pressed={selected === index} onClick={() => setSelected(index)}>
-                {message} <span aria-hidden="true">{selected === index ? '✓' : '↗'}</span>
+                {message}
               </button>
             </li>
           ))}
         </ul>
         <p aria-live="polite">{replies[selected] ?? t('Cuéntame cómo trabajáis hoy y vemos qué tareas podemos simplificar.', 'Tell me how your team works today and let’s see what we can simplify.')}</p>
-        <a className="button primary" href={mail}>{t('Hablemos de tu proceso', 'Discuss your workflow')} ↗</a>
+        <a className="button primary" href={mail}>{t('Hablemos de tu proceso', 'Discuss your workflow')}</a>
       </div>
     </section>
   )

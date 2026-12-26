@@ -9,10 +9,10 @@ export default function ProjectCaseStudy({ project, t }) {
       <h3>{t('Qué resolví', 'What I solved')}</h3>
       <p>{project.result}</p>
       <div className="actions">
-        {project.deployUrl && <a className="button primary" href={project.deployUrl} target="_blank" rel="noreferrer">{t('Visitar sitio', 'Visit site')} ↗</a>}
-        {project.githubUrl && <a className="button" href={project.githubUrl} target="_blank" rel="noreferrer">{t('Ver código', 'View code')} ↗</a>}
+        {project.deployUrl && <a className="button primary" href={project.deployUrl} target="_blank" rel="noreferrer">{t('Visitar sitio', 'Visit site')}</a>}
+        {project.githubUrl && <a className="button" href={project.githubUrl} target="_blank" rel="noreferrer">{t('Ver código', 'View code')}</a>}
       </div>
-      <img src={project.image} alt={project.slug === 'koki-zeit' ? t('Logotipo de Koki Zeit', 'Koki Zeit logo') : t('Captura del sitio', 'Website screenshot')} />
+      <img src={project.image} alt={t('Captura del sitio', 'Website screenshot')} />
       <h3>{t('El problema', 'The problem')}</h3>
       <p>{project.challenge}</p>
       <h3>{t('Cómo lo resolví', 'How I solved it')}</h3>

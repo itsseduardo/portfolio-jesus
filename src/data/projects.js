@@ -14,17 +14,6 @@ export const projects = [
     githubUrl: 'https://github.com/itsseduardo/servihaus-munchen', featured: true,
   },
   {
-    id: '02', slug: 'koki-zeit', title: 'Koki Zeit', category: 'Plataforma · Juegos',
-    headline: 'Una biblioteca de juegos que habla el idioma de sus usuarios.',
-    description: 'Web para la administración de bibliotecas de juegos de mesa con soporte multidioma.',
-    challenge: 'Organizar una biblioteca de juegos y hacer su contenido accesible en distintos idiomas.',
-    contribution: 'Construcción de la interfaz, gestión de datos e integración de internacionalización.',
-    result: 'Las familias pueden buscar juegos, reservarlos y consultar tutoriales en español, inglés o alemán desde el mismo catálogo.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'i18next'], modules: ['Catálogo', 'Reservas', 'Eventos', 'Tutoriales', 'ES / EN / DE'],
-    color: '#62d9ff', image: '/projects/koki-zeit.webp', deployUrl: 'https://www.kokizeit.com/',
-    githubUrl: 'https://github.com/itsseduardo/koki-zeit',
-  },
-  {
     id: '03', slug: 'rica-fruta-v2', title: 'Rica Fruta V2', category: 'B2B · Facturación',
     headline: 'Facturación y gestión comercial para Alemania y Austria.',
     description: 'Un espacio de trabajo en alemán para gestionar clientes, productos y documentos comerciales.',
@@ -44,7 +33,7 @@ export const projects = [
     result: 'Convertí los movimientos importados en una lista de pagos recurrentes para que cada persona pueda anticipar sus próximos cobros y revisar sus suscripciones.',
     stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vite', 'Tesseract.js'],
     modules: ['Presupuestos', 'Importación', 'Suscripciones', 'Tickets', 'Previsión de pagos'],
-    color: '#b3df54', image: '/projects/saldo.webp', deployUrl: 'https://saldoenclaro.com/', featured: true,
+    color: '#2649d8', image: '/projects/saldo.webp', deployUrl: 'https://saldoenclaro.com/', featured: true,
   },
   {
     id: '08', slug: 'ghosting', title: 'Ghosting', category: 'Recursos humanos',

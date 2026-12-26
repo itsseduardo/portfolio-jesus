@@ -51,7 +51,7 @@ export default function Portfolio() {
             <h3>AI Cybersecurity and Governance</h3>
             <p>Columbia University · Columbia Engineering Executive Education / Columbia+</p>
             <p>{t('Certificado de curso en línea · 26 de diciembre de 2026', 'Online course certificate · December 26, 2026')}</p>
-            <a href="https://badges.plus.columbia.edu/dd4bf2cb-f2e7-4809-aaa9-9a242ef0f64a#acc.6wyloEuL" target="_blank" rel="noreferrer">{t('Ver certificado', 'View certificate')} ↗</a>
+            <a href="https://badges.plus.columbia.edu/dd4bf2cb-f2e7-4809-aaa9-9a242ef0f64a#acc.6wyloEuL" target="_blank" rel="noreferrer">{t('Ver certificado', 'View certificate')}</a>
           </div>
         </section>
       </main>

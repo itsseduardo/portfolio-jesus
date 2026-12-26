@@ -24,7 +24,6 @@ function RoleSwitcher({ t }) {
   return (
     <div className="role">
       <button className="role-next" onClick={advance} aria-label={roles[index] + ' · ' + t('Siguiente especialidad', 'Next specialty')}>
-        <span aria-hidden="true">&gt;</span>
         <span className="role-text" key={roles[index]}>{roles[index]}</span>
       </button>
       <button className="role-toggle" onClick={() => setPlaying(!playing)}
@@ -42,15 +41,15 @@ export default function Hero({ t, count }) {
         <span className="status">{t('Disponible para proyectos', 'Available for projects')}</span>
         <h1>Jesús E.<br /><span>Aguilar</span></h1>
         <RoleSwitcher t={t} />
-        <p className="intro">{t('En ServiHaus München unifiqué la agenda y la asignación de servicios. Para Rica Fruta desarrollé un sistema que permite preparar albaranes sin conexión.', 'At ServiHaus München I brought scheduling and job assignments together. For Rica Fruta I built a system for preparing delivery notes offline.')}</p>
+        <p className="intro">{t('Desarrollo aplicaciones web que ayudan a los equipos a organizar su trabajo, automatizar tareas repetitivas y tomar decisiones con datos actualizados.', 'I build web applications that help teams organize their work, automate repetitive tasks and make decisions with up-to-date information.')}</p>
         <div className="actions">
-          <a className="button primary" href="#work">{t('Ver proyectos', 'View projects')} ↓</a>
-          <a className="button" href="#help">{t('¿Te suena alguna de estas?', 'Sound familiar?')} ↓</a>
-          <a className="button" href="#contact">{t('Contactar', 'Get in touch')} ↗</a>
+          <a className="button primary" href="#work">{t('Ver proyectos', 'View projects')}</a>
+          <a className="button" href="#help">{t('¿Te suena alguna de estas?', 'Sound familiar?')}</a>
+          <a className="button" href="#contact">{t('Contactar', 'Get in touch')}</a>
         </div>
         <div className="social">
-          <a href="https://github.com/itsseduardo" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/jesusaguilars/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/itsseduardo" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/jesusaguilars/" target="_blank" rel="noreferrer">LinkedIn</a>
           <span>{t('Valencia, España', 'Valencia, Spain')}</span>
         </div>
       </div>
