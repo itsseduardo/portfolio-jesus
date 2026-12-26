@@ -1,12 +1,21 @@
-import { experience } from '../../data/portfolio';
+import { experience } from '../../data/portfolio'
+import { summaries } from '../../data/english'
 
-export default function Journey() {
-  return <section className="journey section-shell" id="journey">
-    <div className="section-intro journey-title"><span className="section-code mono">02 / JOURNEY LOG</span><h2>Built through<br /><em>change.</em></h2><p>De la curiosidad técnica y el soporte a construir productos completos con equipos internacionales.</p></div>
-    <div className="journey-log">
-      <div className="origin"><span className="mono">ORIGIN / COLOMBIA</span><p>Formación en desarrollo de software en la Universidad Tecnológica de Pereira. Una base que evolucionó desde la administración y el soporte hacia el desarrollo.</p></div>
-      {experience.map((item, index) => <article key={item.company}><div className="journey-year"><strong>{item.date}</strong><span>{item.range}</span></div><div><span className="journey-step mono">LOG.0{experience.length - index}</span><h3>{item.role}</h3><h4>{item.company}</h4><p>{item.summary}</p></div></article>)}
-      <div className="current"><i /> <div><span className="mono">CURRENT POSITION</span><strong>Valencia, España</strong><p>Construyendo sistemas completos con una visión técnica y de producto.</p></div></div>
-    </div>
-  </section>;
+export default function Journey({ t }) {
+  return (
+    <section className="shell split" id="journey">
+      <h2>{t('Experiencia', 'Experience')}</h2>
+      <div>
+        {experience.map((job, index) => (
+          <details key={job.company} open={index === 0}>
+            <summary><small>{job.date} · {t(job.range, ['Jan – Aug', 'May – Dec', 'Jul – Mar', 'Jan – Jun'][index])}</small>
+              <strong>{job.role}</strong>
+              {t(job.company, job.company.split(' · ')[0] + ' · ' + ['USA', 'Ireland', 'Canada', 'Germany'][index])}
+            </summary>
+            <p>{t(job.summary, summaries[index])}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
 }

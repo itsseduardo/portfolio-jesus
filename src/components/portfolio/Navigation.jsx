@@ -1,21 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react'
 
-const links = [['work', 'Work'], ['journey', 'Journey'], ['stack', 'Stack'], ['contact', 'Contact']];
-
-export default function Navigation() {
-  const [active, setActive] = useState('work');
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)), { rootMargin: '-35% 0px -55%' });
-    links.forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, []);
-  return <nav className="system-nav" aria-label="Navegación principal">
-    <a className="os-mark" href="#top" aria-label="Inicio">EDUARDO<span>.OS</span></a>
-    <button className="nav-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="nav-links">{open ? 'CLOSE' : 'MENU'}</button>
-    <div className={`nav-links ${open ? 'is-open' : ''}`} id="nav-links">
-      {links.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} onClick={() => setOpen(false)}>{label}</a>)}
-    </div>
-    <span className="availability"><i /> Available</span>
-  </nav>;
+export default function Navigation({ t, light, toggleTheme, toggleLanguage }) {
+  const [open, setOpen] = useState(false)
+  const links = [
+    ['about', t('Sobre mí', 'About')], ['journey', t('Experiencia', 'Experience')],
+    ['work', t('Proyectos', 'Projects')], ['stack', t('Habilidades', 'Skills')],
+    ['education', t('Formación', 'Education')], ['contact', t('Contacto', 'Contact')]
+  ]
+  return (
+    <nav onKeyDown={event => {
+      if (event.key === 'Escape') setOpen(false)
+    }} aria-label={t('Navegación principal', 'Main navigation')}>
+      <div className="shell nav-inner">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}><b>JA</b> Jesús E. Aguilar</a>
+        <div id="links" className={open ? 'links open' : 'links'}>
+          {links.map(([id, label]) => <a key={id} href={'#' + id} onClick={() => setOpen(false)}>{label}</a>)}
+        </div>
+        <button className="control" onClick={toggleLanguage} aria-label={t('Cambiar a inglés', 'Switch to Spanish')}>{t('EN', 'ES')}</button>
+        <button className="control" onClick={toggleTheme} aria-label={light ? t('Tema oscuro', 'Dark theme') : t('Tema claro', 'Light theme')}>{light ? '☾' : '☼'}</button>
+        <button className="control menu" aria-controls="links" aria-expanded={open} aria-label={t('Menú', 'Menu')} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button>
+      </div>
+    </nav>
+  )
 }

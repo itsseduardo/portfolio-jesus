@@ -1,15 +1,42 @@
-import { useState } from 'react';
-import { projects } from '../../data/projects';
-import ProjectCaseStudy from './ProjectCaseStudy';
+import { useState, useRef } from 'react'
+import ProjectCaseStudy from './ProjectCaseStudy'
 
-export default function ProjectExplorer() {
-  const [selected, setSelected] = useState(0);
-  return <section className="projects section-shell" id="work">
-    <div className="section-intro"><span className="section-code mono">01 / SELECTED WORK · {String(projects.length).padStart(2, '0')} CASES</span><h2>Systems built<br />for the <em>real world.</em></h2><p>Productos digitales que convierten procesos complejos en herramientas utilizables.</p></div>
-    <div className="project-explorer">
-      <div className="project-list" role="tablist" aria-label="Seleccionar proyecto">{projects.map((project, index) => <button key={project.id} role="tab" aria-selected={selected === index} onClick={() => setSelected(index)} style={{ '--accent': project.color }}><span>{String(index + 1).padStart(2, '0')}</span><b>{project.title}{project.featured && <em className="list-featured" aria-label="Proyecto destacado">★</em>}</b><small>{project.category}</small><i>↗</i></button>)}</div>
-      <div role="tabpanel" key={projects[selected].id} className="case-wrap"><ProjectCaseStudy project={projects[selected]} displayIndex={selected} total={projects.length} /></div>
-    </div>
-    <div className="mobile-projects">{projects.map((project, index) => <ProjectCaseStudy project={project} displayIndex={index} total={projects.length} key={project.id} />)}</div>
-  </section>;
+export default function ProjectExplorer({ t, projects }) {
+  const [slug, select] = useState(null)
+  const dialog = useRef(null)
+  const selected = projects.find(project => project.slug === slug)
+
+  function openCase(project) {
+    select(project.slug)
+    dialog.current.showModal()
+    dialog.current.scrollTop = 0
+  }
+
+  return (
+    <section className="shell" id="work">
+      <h2>{t('Proyectos', 'Projects')}</h2>
+      <div className="gallery">
+        {projects.map(project => (
+          <button key={project.id} className="card" aria-haspopup="dialog" onClick={() => openCase(project)}>
+            <img src={project.image} alt="" loading="lazy" />
+            <span className="card-copy">
+              <small>{project.category}</small>
+              <strong>{project.title}</strong>
+              <span>{project.headline}</span>
+              <b>{t('Ver proyecto', 'View project')} ↗</b>
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog ref={dialog} aria-labelledby="case-title" onClose={() => select(null)}
+        onClick={event => {
+          if (event.target === dialog.current) dialog.current.close()
+        }}>
+        <div className="dialog-content">
+          <button className="control close" onClick={() => dialog.current.close()} aria-label={t('Cerrar', 'Close')}>×</button>
+          {selected && <ProjectCaseStudy t={t} project={selected} />}
+        </div>
+      </dialog>
+    </section>
+  )
 }

@@ -12,11 +12,11 @@ npm run dev
 ## Cómo añadir un proyecto
 
 1. Añade una captura optimizada en `public/projects/` (WebP, AVIF o SVG; proporción recomendada 16:8).
-2. Añade un objeto a `src/data/projects.js`. La lista, el selector y la vista móvil se generarán automáticamente.
+2. Añade un objeto a `src/data/projects.js`. La galería y la ficha se generan automáticamente. Para traducir la ficha al inglés, añade los textos en `src/data/english.js` bajo la misma clave `slug`.
 
 ```js
 {
-  id: '05',
+  id: '07',
   slug: 'mi-proyecto',
   title: 'Mi proyecto',
   category: 'Categoría · Tipo',
