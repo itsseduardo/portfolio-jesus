@@ -6,8 +6,29 @@ export const experience = [
 ];
 
 export const stackLayers = [
-  { id: 'interface', label: 'Interface', number: '01', tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'HTML5', 'Python', 'CSS3'], builds: 'Interfaces responsivas, sistemas visuales y dashboards interactivos.', projects: ['ServiHaus München', 'Koki Zeit'] },
-  { id: 'application', label: 'Application', number: '02', tools: ['Node.js', 'FastAPI', 'Serverless', 'REST APIs', 'WebSockets'], builds: 'Servicios, integraciones y lógica de producto conectada.', projects: ['ServiHaus München'] },
-  { id: 'data', label: 'Data', number: '03', tools: ['Firebase', 'Supabase', 'PostgreSQL', 'MySQL', 'Firestore', 'Prisma'], builds: 'Modelos de datos y persistencia para productos operativos.', projects: ['ServiHaus München', 'Koki Zeit', 'Facturación Rica Fruta'] },
-  { id: 'delivery', label: 'Delivery', number: '04', tools: ['AWS Lambda', 'Vercel', 'Docker', 'Docker Compose', 'Git', 'Linux'], builds: 'Despliegues y entornos reproducibles para llevar productos a producción.', projects: ['ServiHaus München'] },
-];
+  {
+    label: 'Frontend', tools: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'Vite'],
+    builds: 'Interfaces adaptables, paneles de gestión y aplicaciones multilingües.',
+    en: 'Responsive interfaces, management dashboards and multilingual applications.'
+  },
+  {
+    label: 'Backend', tools: ['Node.js', 'Python', 'Django', 'Express', 'FastAPI', 'REST APIs', 'WebSockets'],
+    builds: 'APIs, autenticación, permisos y lógica de negocio.',
+    en: 'APIs, authentication, permissions and business logic.'
+  },
+  {
+    label: 'Datos', tools: ['PostgreSQL', 'MySQL', 'Supabase', 'Firebase', 'Firestore', 'Prisma', 'IndexedDB'],
+    builds: 'Modelos de datos, archivos históricos y borradores locales.',
+    en: 'Data models, historical records and local drafts.'
+  },
+  {
+    label: 'Automatización e IA', tools: ['n8n', 'Webhooks', 'OpenAI API', 'LLM', 'Tesseract.js'],
+    builds: 'Integro APIs y webhooks, pruebo agentes de IA y automatizo la lectura de tickets con OCR.',
+    en: 'I connect APIs and webhooks, prototype AI agents and automate receipt scanning with OCR.'
+  },
+  {
+    label: 'Despliegue', tools: ['Git', 'GitHub', 'Docker', 'Docker Compose', 'AWS', 'AWS Lambda', 'Vercel', 'Linux'],
+    builds: 'Control de versiones, entornos de desarrollo y despliegues en producción.',
+    en: 'Version control, development environments and production deployments.'
+  }
+]

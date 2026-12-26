@@ -17,12 +17,13 @@ export default function ProjectExplorer({ t, projects }) {
       <h2>{t('Proyectos', 'Projects')}</h2>
       <div className="gallery">
         {projects.map(project => (
-          <button key={project.id} className="card" aria-haspopup="dialog" onClick={() => openCase(project)}>
+          <button key={project.id} className="card" data-project={project.slug} aria-haspopup="dialog" onClick={() => openCase(project)}>
             <img src={project.image} alt="" loading="lazy" />
             <span className="card-copy">
               <small>{project.category}</small>
               <strong>{project.title}</strong>
-              <span>{project.headline}</span>
+              <span>{project.result}</span>
+              <span className="card-tools">{project.stack.slice(0, 4).join(' · ')}</span>
               <b>{t('Ver proyecto', 'View project')} ↗</b>
             </span>
           </button>

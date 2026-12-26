@@ -11,12 +11,12 @@ npm run dev
 
 ## Cómo añadir un proyecto
 
-1. Añade una captura optimizada en `public/projects/` (WebP, AVIF o SVG; proporción recomendada 16:8).
+1. Añade una captura optimizada en `public/projects/` (WebP, AVIF o SVG; proporción recomendada 16:10).
 2. Añade un objeto a `src/data/projects.js`. La galería y la ficha se generan automáticamente. Para traducir la ficha al inglés, añade los textos en `src/data/english.js` bajo la misma clave `slug`.
 
 ```js
 {
-  id: '07',
+  id: '09',
   slug: 'mi-proyecto',
   title: 'Mi proyecto',
   category: 'Categoría · Tipo',
@@ -37,4 +37,4 @@ npm run dev
 
 El contrato TypeScript está en `src/types/portfolio.d.ts`; el archivo de datos usa ese tipo mediante JSDoc sin obligar a migrar la app JavaScript existente.
 
-Las imágenes SVG actuales son placeholders visuales. Sustitúyelas conservando las rutas o actualiza la propiedad `image` de cada proyecto. `ayuda-sismo-colombia.webp` y `hogar-cerca.webp` son capturas reales de los productos desplegados. La información técnica de Grupo Médico del Chocó debe completarse cuando exista una fuente verificable.
+Las vistas previas se guardan en `public/projects/`. Koki Zeit usa su logotipo. Los paneles de Saldo y Rica Fruta V2 muestran datos de demostración.

@@ -4,7 +4,7 @@ export default function Navigation({ t, light, toggleTheme, toggleLanguage }) {
   const [open, setOpen] = useState(false)
   const links = [
     ['about', t('Sobre mí', 'About')], ['journey', t('Experiencia', 'Experience')],
-    ['work', t('Proyectos', 'Projects')], ['stack', t('Habilidades', 'Skills')],
+    ['help', t('Soluciones', 'Solutions')], ['work', t('Proyectos', 'Projects')], ['stack', t('Habilidades', 'Skills')],
     ['education', t('Formación', 'Education')], ['contact', t('Contacto', 'Contact')]
   ]
   return (

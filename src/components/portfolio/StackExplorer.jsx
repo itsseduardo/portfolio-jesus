@@ -1,19 +1,20 @@
+import Technology from './Technology'
 import { stackLayers } from '../../data/portfolio'
 
 export default function StackExplorer({ t, projects }) {
   return (
-    <section className="shell split" id="stack">
+    <section className="shell" id="stack">
       <h2>{t('Habilidades', 'Skills')}</h2>
-      <div>
+      <div className="skills">
         {stackLayers.map((layer, index) => {
           const used = projects.filter(project => project.stack.some(tool => layer.tools.includes(tool)))
           return (
-            <details key={layer.id} open={index === 0}>
-              <summary><strong>{t(['Interfaz', 'Aplicación', 'Datos', 'Despliegue'][index], layer.label)}</strong></summary>
-              <p>{t(layer.builds, ['Responsive interfaces and interactive dashboards.', 'Services, integrations and business logic.', 'Data models and storage for web applications.', 'Deployment and reproducible environments.'][index])}</p>
-              <ul className="tags">{layer.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-              {used.length > 0 && <p>{used.map(project => project.title).join(' · ')}</p>}
-            </details>
+            <article key={layer.label}>
+              <h3>{t(layer.label, ['Frontend', 'Backend', 'Data', 'Automation & AI', 'Delivery'][index])}</h3>
+              <p>{t(layer.builds, layer.en)}</p>
+              <ul className="tags">{layer.tools.map(tool => <Technology key={tool} tool={tool} />)}</ul>
+              {used.length > 0 && <small>{used.map(project => project.title).join(' · ')}</small>}
+            </article>
           )
         })}
       </div>
